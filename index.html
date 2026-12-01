@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Blockcraft — Mobile Voxel Sandbox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#6fb7ff" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="description" content="A tiny Minecraft-style voxel sandbox that runs in your phone browser. Dig, build, explore." />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%2379b84a'/><rect y='8' width='16' height='8' fill='%238a5a2b'/></svg>" />
+</head>
+<body>
+<div id="game">
+  <canvas id="scene"></canvas>
+
+  <!-- crosshair -->
+  <div id="crosshair"><span></span><span></span></div>
+
+  <!-- top-left stats -->
+  <div id="hud">
+    <div id="fps">-- fps</div>
+    <div id="pos">0, 0, 0</div>
+  </div>
+
+  <!-- hotbar -->
+  <div id="hotbar"></div>
+
+  <!-- touch controls -->
+  <div id="touch">
+    <div id="stickZone">
+      <div id="stickBase"><div id="stickKnob"></div></div>
+    </div>
+    <div id="buttons">
+      <button class="btn" id="btnBreak" aria-label="Break block">⛏</button>
+      <button class="btn" id="btnPlace" aria-label="Place block">▣</button>
+      <button class="btn" id="btnJump" aria-label="Jump">⤒</button>
+      <button class="btn small" id="btnFly" aria-label="Toggle fly">✈</button>
+    </div>
+  </div>
+
+  <!-- start / pause overlay -->
+  <div id="overlay">
+    <div class="panel">
+      <h1>BLOCKCRAFT</h1>
+      <p class="sub">A pocket-sized voxel sandbox</p>
+      <div class="controls" id="controlHelp"></div>
+      <button id="btnPlay">PLAY</button>
+      <p class="tiny" id="seedLine"></p>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <div id="err"></div>
+</div>
+
+<script>
+  // Surface any runtime error on screen instead of failing silently.
+  (function () {
+    function show(msg) {
+      var el = document.getElementById('err');
+      if (!el) return;
+      el.textContent = String(msg).slice(0, 300);
+      el.style.display = 'block';
+    }
+    window.addEventListener('error', function (e) {
+      show((e.message || 'error') + ' @ ' + (e.filename || '').split('/').pop() + ':' + e.lineno);
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      show('promise: ' + (e.reason && e.reason.message ? e.reason.message : e.reason));
+    });
+  })();
+</script>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
